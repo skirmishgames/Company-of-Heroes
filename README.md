@@ -20,3 +20,7 @@ The narration in `assets/voice/` uses the Kokoro voice am_michael. After changin
 ## Contact
 
 Made by Ivan (https://boardgamegeek.com/profile/slyfoxbgg). Corrections and questions: skirmishgames.app@gmail.com
+
+## Strategy guide
+
+Stefan Sasse's guide, used with his permission. `guide/*.html` and `img/guide/` are generated from his Word file, one page per category. The source is on [BoardGameGeek](https://boardgamegeek.com/filepage/300115/coh2-strategy-guide).

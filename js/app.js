@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const { rules: R, factions: F, commanders: C, maps: M } = window.DATA;
+const { rules: R, factions: F, commanders: C, maps: M, guide: G } = window.DATA;
 const app = document.getElementById('app');
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -59,6 +59,7 @@ const INDEX = [
   ...C.map(c => ({ type: 'Commander', title: `${c.name} (${FAC[c.f]})`, text: `${c.tiers.join(', ')}. ${c.faq}`, href: `#/commanders/${c.id}` })),
   ...F.map(f => ({ type: 'Faction guide', title: f.name, text: f.guide.map(b => b[1]).join(' '), href: `#/factions/${f.id}` })),
   ...M.missions.map(m => ({ type: 'Map', title: m.name, text: `${m.players} ${m.box} ${m.panels.join(' ')} ${m.note}`, href: `#/maps/${m.id}` })),
+  ...G.flatMap(c => c.sections.map(([id, t]) => ({ type: 'Strategy', title: t, text: `${c.name} strategy guide`, href: `#/strategy/${c.id}/${id}` }))),
 ];
 function search(q) {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -109,6 +110,7 @@ views[''] = () => {
       ['factions', 'Factions', 'Guides, unit boards, Lost Brigades and aircraft.', F[0].boards[0].img],
       ['commanders', 'Commanders', `${C.length} commander boards, filtered by faction and set.`, C[0].img],
       ['maps', 'Maps', `${M.missions.length} missions with stockpiles and setup notes.`, M.missions[0].img],
+      ['strategy', 'Strategy', "Stefan Sasse's guide to play, factions, commanders and maps.", 'img/home/table.webp'],
       ['aid', 'Player aid', 'View or download the two-sided reference.', 'img/pages/aid1.webp']]
       .map(([h, t, d, img]) => `<a class="tile" href="#/${h}"><img class="thumb" src="${img}" alt="" loading="lazy"><h3>${t}</h3><p>${d}</p></a>`).join('')}
   </div>
@@ -293,6 +295,32 @@ views.factions = id => {
   $$('[data-go]').forEach(b => b.onclick = () => document.getElementById(b.dataset.go).scrollIntoView({ behavior: 'smooth' }));
 };
 
+/* strategy guide by Stefan Sasse, one HTML file per category */
+views.strategy = async (cat, sec) => {
+  const c = G.find(x => x.id === cat) || G[0];
+  const subs = c.sections.filter(s => s[2] === 2);
+  app.innerHTML = `<div class="panel" id="top"><h1>Strategy guide</h1>
+    <p class="small">By Stefan Sasse, used with his permission. <a href="https://boardgamegeek.com/filepage/300115/coh2-strategy-guide" target="_blank" rel="noopener">Original on BoardGameGeek</a>. Written mostly in 2023, so where it differs from the current <a href="#/rules">rules</a>, the rules win.</p>
+    <nav class="cats" aria-label="Guide categories">${G.map(x => `<a class="btn" href="#/strategy/${x.id}" ${x.id === c.id ? 'aria-current="page"' : ''}>${x.name}</a>`).join('')}</nav>
+    ${subs.length ? `<p class="small muted jump-label">Jump to</p><div class="jumps">${subs.map(s => `<button class="chip" data-sec="${s[0]}">${esc(s[1])}</button>`).join('')}</div>` : ''}
+    </div><article class="panel guide" data-group><p class="muted">Loading...</p></article>
+    <button class="btn to-top" aria-label="Back to the guide buttons">&uarr; Top</button>`;
+  const body = $('.guide'), top = $('#top');
+  const jump = id => { const el = document.getElementById('g-' + id); if (el) el.scrollIntoView(); };
+  $$('[data-sec]').forEach(b => b.onclick = () => { history.replaceState(null, '', `#/strategy/${c.id}/${b.dataset.sec}`); jump(b.dataset.sec); });
+  $('.to-top').onclick = () => top.scrollIntoView({ behavior: 'smooth' });
+  try {
+    const r = await fetch(`guide/${c.id}.html`);
+    if (!r.ok) throw new Error(r.status);
+    const html = await r.text();
+    if (!body.isConnected) return; // the reader has moved on
+    body.innerHTML = html;
+    if (sec) jump(sec);
+  } catch (e) {
+    body.innerHTML = '<p>This part of the guide could not be loaded. Check your connection and reload.</p>';
+  }
+};
+
 /* commanders */
 views.commanders = (id, _, params) => {
   if (id) return commander(id);
@@ -406,11 +434,11 @@ views.aid = () => {
 };
 views.about = () => {
   app.innerHTML = `<div class="panel"><h1>About</h1>
-    <p>A fan-made field manual for the Company of Heroes board game by <a href="https://badcrowgames.com/company-of-heroes/" rel="noopener">Bad Crow Games</a>. Game material is used with permission. Company of Heroes is a trademark of SEGA and Relic Entertainment.</p>
+    <p>A fan-made field manual for the Company of Heroes board game by <a href="https://badcrowgames.com/company-of-heroes/" rel="noopener">Bad Crow Games</a>. Game material is used with permission. The strategy guide is by Stefan Sasse, used with his permission. Company of Heroes is a trademark of SEGA and Relic Entertainment.</p>
     <p>Rules text comes from rulebook 2.07, faction booklet 2.049 and mission booklet 2.027. Where this site and the printed rules differ, the printed rules win. Text pulled from the booklets drops inline icons, so check the page image when a sentence looks short of a symbol.</p>
     <p>Made by <a href="https://boardgamegeek.com/profile/slyfoxbgg" rel="noopener">Ivan</a>. Spotted a mistake? Email <a href="mailto:skirmishgames.app@gmail.com">skirmishgames.app@gmail.com</a>.</p>
     <p class="small"><a href="https://skirmishgames.app">More skirmish game tools</a></p>
-    <h2>Use it offline</h2><p>Saves every page and image on this device, about 70 MB.</p>
+    <h2>Use it offline</h2><p>Saves every page and image on this device, about 90 MB.</p>
     <button class="btn" id="offline">Save for offline</button> <span id="progress" role="status" class="small"></span></div>`;
   $('#offline').onclick = saveOffline;
 };
@@ -419,10 +447,15 @@ async function saveOffline() {
   if (!('caches' in window)) { out.textContent = 'This browser cannot save pages.'; return; }
   btn.disabled = true;
   const range = (b, n) => Array.from({ length: n }, (_, i) => pageImg(b, i + 1));
-  const urls = uniq(['./', 'css/styles.css', 'js/app.js', 'js/anim.js', 'js/data/voice.js', ...Object.keys(DATA.voice).map(k => `assets/voice/${k}.mp3`), 'js/data/rules.js', 'js/data/factions.js', 'js/data/commanders.js', 'js/data/maps.js', 'downloads/coh-player-aid.pdf', 'img/pages/aid1.webp', 'img/pages/aid2.webp',
+  const urls = uniq(['./', 'css/styles.css', 'js/app.js', 'js/anim.js', 'js/data/voice.js', ...Object.keys(DATA.voice).map(k => `assets/voice/${k}.mp3`), 'js/data/rules.js', 'js/data/factions.js', 'js/data/commanders.js', 'js/data/maps.js', 'js/data/guide.js', ...G.map(c => `guide/${c.id}.html`), 'downloads/coh-player-aid.pdf', 'img/pages/aid1.webp', 'img/pages/aid2.webp',
     ...$$('script[src],link[rel=stylesheet]').map(e => e.getAttribute('src') || e.getAttribute('href')),
     'img/home/hero.webp', 'img/home/table.webp', 'img/home/box.webp', ...range('r', 36), ...range('f', 40), ...range('m', 32), ...C.map(c => c.img), ...M.missions.map(m => m.img), ...M.panels.map(p => p.img),
     ...F.flatMap(f => [...f.boards.map(b => b.img), ...f.brigades, ...f.planes])]);
+  // the guide pictures are listed inside the guide pages
+  for (const c of G) {
+    const html = await fetch(`guide/${c.id}.html`).then(r => r.ok ? r.text() : '').catch(() => '');
+    for (const m of html.matchAll(/src="(img\/guide\/[^"]+)"/g)) if (!urls.includes(m[1])) urls.push(m[1]);
+  }
   const cache = await caches.open('coh-v1');
   let done = 0, failed = 0;
   for (let i = 0; i < urls.length; i += 6) {

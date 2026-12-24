@@ -127,3 +127,23 @@ footer.note{font-size:.8rem;color:var(--muted);text-align:center;padding:1.5rem 
 .walk{display:flex;justify-content:center;margin:0 0 1rem}
 .walk .btn{font-size:1.05rem;padding:.7rem 1.4rem}
 .anim[hidden]{display:none}
+
+/* strategy guide */
+.cats,.jumps{display:flex;flex-wrap:wrap;gap:.4rem}
+.cats .btn[aria-current]{background:var(--brass);border-color:var(--brass);color:#1d2016}
+.jump-label{margin:.8rem 0 .3rem}
+.jumps{max-height:13.5rem;overflow-y:auto}
+.guide{overflow-wrap:break-word}
+.guide h2,.guide h3,.guide h4{scroll-margin-top:4rem}
+.guide h3{color:var(--accent);margin-top:1.4rem;border-bottom:1px solid var(--line)}
+.guide h4{font:600 1.05rem var(--head);text-transform:uppercase;margin:1.1rem 0 .3rem}
+.guide .gimg{margin:.6rem 0}
+.guide .gimg img{height:auto}
+.grow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:flex-start}
+.grow .gimg{flex:0 1 auto;width:100%;margin:0}
+.gtable{overflow-x:auto;margin:.8rem 0}
+.gtable table{border-collapse:collapse;font-size:.9rem}
+.gtable td{border:1px solid var(--line);padding:.35rem .5rem;vertical-align:top}
+.gtable td p{margin:0}
+.to-top{position:fixed;right:.8rem;bottom:calc(.8rem + env(safe-area-inset-bottom));z-index:4;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+@media print{.cats,.jumps,.to-top{display:none}}
