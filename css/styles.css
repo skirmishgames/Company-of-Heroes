@@ -150,3 +150,14 @@ footer.note{font-size:.8rem;color:var(--muted);text-align:center;padding:1.5rem 
 .gadd{margin:.8rem 0}
 .gadd .gimg{margin:0 0 .2rem}
 .gboards .gimg{flex:1 1 150px;width:auto}
+/* turn guide art */
+.step span.medal{flex:0 0 auto;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--olive2);border:2px solid var(--brass);color:var(--cream)}
+.step.done span.medal{opacity:.4;text-decoration:none}
+.medal .ico{width:30px;height:30px}
+.ico-hole,.ico-hole path{fill:var(--olive2)}
+.ico-cut{stroke:var(--olive2);stroke-width:4;stroke-linecap:round}
+.phase-head{position:relative;display:flex;align-items:flex-end;gap:.6rem;height:130px;margin:-1rem -1.1rem .4rem;padding:.6rem 1.1rem;overflow:hidden;border-bottom:4px solid var(--brass);color:var(--cream)}
+.phase-head img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phase-head::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,23,15,.92),rgba(20,23,15,.15) 75%)}
+.phase-head .ico{position:relative;z-index:1;width:40px;height:40px;--olive2:#1d2016}
+.phase-head h2{position:relative;z-index:1;margin:0;color:var(--cream)}

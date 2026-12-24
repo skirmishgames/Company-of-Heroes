@@ -228,6 +228,11 @@ const PHASES = [
     ['Spend: upgrades, new units, tier buildings.', '7.4'],
     ['Remove retreat and pin dice, then reinforce and repair.', '7.6']]],
 ];
+const PHASE_ART = {
+  'Maneuver phase': ['img/guide/rb-movement.webp', '4.1'],
+  'Damage phase': ['img/guide/rb-assault.webp', '5.0.1'],
+  'Supply phase': ['img/guide/rb-controlling-points.webp', '7.2'],
+};
 views.turn = () => {
   let walk = false;
   const st = Object.assign({ round: 1, full: true, done: [], len: 1, team: false }, load('turn', {}));
@@ -243,9 +248,9 @@ views.turn = () => {
       <div class="walk"><button class="btn" id="walk" aria-expanded="${walk}" aria-controls="anim">${walk ? 'Hide walkthrough' : '▶ Watch the walkthrough'}</button></div>
       <div class="panel anim" id="anim" ${walk ? '' : 'hidden'}></div>
       <h2>Checklist</h2>
-      ${PHASES.map(([name, steps]) => `<div class="panel"><h2 style="margin-top:0">${name}</h2>${steps.filter(s => st.full || !s[2]).map(s => {
+      ${PHASES.map(([name, steps]) => `<div class="panel phase"><div class="phase-head"><img src="${PHASE_ART[name][0]}" alt="" loading="lazy">${stepIcon(PHASE_ART[name][1])}<h2>${name}</h2></div>${steps.filter(s => st.full || !s[2]).map(s => {
         const id = s[1] + name;
-        return `<label class="step ${st.done.includes(id) ? 'done' : ''}"><input type="checkbox" data-id="${id}" ${st.done.includes(id) ? 'checked' : ''}><span>${s[0]} <a href="${secHref(s[1])}">${s[1]}</a></span></label>`;
+        return `<label class="step ${st.done.includes(id) ? 'done' : ''}"><input type="checkbox" data-id="${id}" ${st.done.includes(id) ? 'checked' : ''}><span class="medal">${stepIcon(s[1])}</span><span>${s[0]} <a href="${secHref(s[1])}">${s[1]}</a></span></label>`;
       }).join('')}</div>`).join('')}
       <div class="row"><button class="btn" data-a="next">Next round</button><button class="btn" data-a="reset">New game</button></div>`;
     const play = () => TurnAnim.mount($('#anim'), { full: st.full, trigger, ruleHref: secHref });
@@ -447,7 +452,7 @@ async function saveOffline() {
   if (!('caches' in window)) { out.textContent = 'This browser cannot save pages.'; return; }
   btn.disabled = true;
   const range = (b, n) => Array.from({ length: n }, (_, i) => pageImg(b, i + 1));
-  const urls = uniq(['./', 'css/styles.css', 'js/app.js', 'js/anim.js', 'js/data/voice.js', ...Object.keys(DATA.voice).map(k => `assets/voice/${k}.mp3`), 'js/data/rules.js', 'js/data/factions.js', 'js/data/commanders.js', 'js/data/maps.js', 'js/data/guide.js', ...G.map(c => `guide/${c.id}.html`), 'downloads/coh-player-aid.pdf', 'img/pages/aid1.webp', 'img/pages/aid2.webp',
+  const urls = uniq(['./', 'css/styles.css', 'js/app.js', 'js/anim.js', 'js/icons.js', ...Object.values(PHASE_ART).map(a => a[0]), 'js/data/voice.js', ...Object.keys(DATA.voice).map(k => `assets/voice/${k}.mp3`), 'js/data/rules.js', 'js/data/factions.js', 'js/data/commanders.js', 'js/data/maps.js', 'js/data/guide.js', ...G.map(c => `guide/${c.id}.html`), 'downloads/coh-player-aid.pdf', 'img/pages/aid1.webp', 'img/pages/aid2.webp',
     ...$$('script[src],link[rel=stylesheet]').map(e => e.getAttribute('src') || e.getAttribute('href')),
     'img/home/hero.webp', 'img/home/table.webp', 'img/home/box.webp', ...range('r', 36), ...range('f', 40), ...range('m', 32), ...C.map(c => c.img), ...M.missions.map(m => m.img), ...M.panels.map(p => p.img),
     ...F.flatMap(f => [...f.boards.map(b => b.img), ...f.brigades, ...f.planes])]);
