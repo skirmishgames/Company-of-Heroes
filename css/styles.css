@@ -99,3 +99,11 @@ mark{background:var(--brass);color:#1d2016}
 @media(min-width:900px){.lightbox.zoomed .lb-scroll img{width:auto}}
 footer.note{font-size:.8rem;color:var(--muted);text-align:center;padding:1.5rem 1rem}
 @media print{.top,.tabs,.toc,footer,.btn{display:none}body{background:#fff}.panel{box-shadow:none;border:0}}
+.rule-text{max-width:68ch;line-height:1.7}
+.rule-text h3{font-size:1.2rem;color:var(--accent);border-bottom:2px solid var(--brass);padding-bottom:.2rem;margin:1.8rem 0 .7rem}
+.rule-text p{margin:.7rem 0}
+.rule-text li{margin:.35rem 0}
+.rule-text .callout{background:var(--paper2);border-left:4px solid var(--brass);padding:.6rem .8rem;border-radius:2px}
+.rule-text h3.resources{display:flex;flex-wrap:wrap;gap:.5rem;border:0;margin:1.2rem 0}
+.resources span{color:#fff;font-size:.95rem;border-radius:3px;padding:.2rem .7rem}
+.resources .mp{background:#857000}.resources .fu{background:#2f7d32}.resources .mu{background:#b8321f}.resources .vp{background:#1f3b5c}

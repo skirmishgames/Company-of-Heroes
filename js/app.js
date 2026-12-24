@@ -126,6 +126,29 @@ function rulesShell(mode, inner) {
     ${[['', 'By section'], ['az', 'A to Z'], ['search', 'Search'], ['ref', 'Quick tables']].map(([m, t]) => `<a class="btn" ${mode === m ? 'aria-current="page" style="border-color:var(--brass);background:var(--brass);color:#1d2016"' : ''} href="#/rules${m ? '/' + m : ''}">${t}</a>`).join('')}
     </div>${inner}`;
 }
+function ruleBody(body) {
+  const out = [];
+  let list = '';
+  const close = () => { if (list) { out.push(`</${list}>`); list = ''; } };
+  for (const [kind, text, lead] of body) {
+    const num = kind === 'p' && /^(\d{1,2})\.\s+(.*)$/.exec(text);
+    const dot = kind === 'p' && /^•\s*(.*)$/.exec(text);
+    if (num || dot) {
+      const tag = num ? 'ol' : 'ul';
+      if (list !== tag) { close(); out.push(num ? `<ol start="${num[1]}">` : '<ul>'); list = tag; }
+      out.push(`<li>${esc(num ? num[2] : dot[1])}</li>`);
+      continue;
+    }
+    close();
+    if (kind === 'h') out.push(`<h3>${esc(text)}</h3>`);
+    else if (kind === 'r') out.push(`<h3 class="resources">${[['mp', 'Manpower'], ['fu', 'Fuel'], ['mu', 'Munitions'], ['vp', 'Victory']].map(([c, n]) => `<span class="${c}">${n}</span>`).join(' ')}</h3>`);
+    else if (kind === 'n') out.push(`<p class="callout">${esc(text)}</p>`);
+    else if (lead && text.startsWith(lead)) out.push(`<p><strong>${esc(lead)}</strong>${esc(text.slice(lead.length))}</p>`);
+    else out.push(`<p>${esc(text)}</p>`);
+  }
+  close();
+  return out.join('');
+}
 views.rules = (mode, arg) => {
   if (mode === 'az') return rulesAZ(arg);
   if (mode === 'search') {
@@ -145,7 +168,7 @@ views.rules = (mode, arg) => {
     body = `<article class="panel"><h1><span class="secnum">${s.n}</span>${esc(s.t)}</h1>
       <p class="muted small">Rulebook page${s.pages.length > 1 ? 's' : ''} ${s.pages.map(p => p - 1).join(', ')}. Tap a page for diagrams and icons.</p>
       ${pageStrip('r', s.pages)}
-      ${s.body.map(b => b[0] === 'h' ? `<h3>${esc(b[1])}</h3>` : `<p>${esc(b[1])}</p>`).join('')}
+      <div class="rule-text">${ruleBody(s.body)}</div>
       <div class="row">${at > 0 ? `<a class="btn" href="${secHref(R.sections[at - 1].n)}">‹ ${R.sections[at - 1].n}</a>` : ''}${at < R.sections.length - 1 ? `<a class="btn" href="${secHref(R.sections[at + 1].n)}">${R.sections[at + 1].n} ›</a>` : ''}</div></article>`;
   }
   rulesShell('', `<div class="rules-layout">${toc}<div id="sec">${body}</div></div>`);
