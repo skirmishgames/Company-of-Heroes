@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Company of Heroes board game field manual</title>
+<meta name="description" content="Rules lookup, maps, faction guides, commander boards and player aid for the Company of Heroes board game.">
+<meta name="theme-color" content="#2e3524">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/styles.css?v=29df79e8">
+<script>try{if(localStorage.getItem('coh.theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/"><img src="assets/icon.svg" alt="" width="34" height="34"><span>Company of Heroes<small>Board game field manual</small></span></a>
+  <button id="theme" class="icon-btn" aria-label="Switch light or dark">◐</button>
+</header>
+<nav class="tabs" aria-label="Main">
+  <a href="#/rules">Rules</a><a href="#/turn">Turn guide</a><a href="#/factions">Factions</a><a href="#/commanders">Commanders</a><a href="#/maps">Maps</a><a href="#/aid">Player aid</a><a href="#/about">About</a>
+</nav>
+<main id="app"><noscript>This site needs JavaScript.</noscript></main>
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lb-bar"><button id="lb-prev" aria-label="Previous">‹</button><button id="lb-zoom">Zoom</button><button id="lb-next" aria-label="Next">›</button><button id="lb-close">Close</button></div>
+  <div class="lb-scroll"><img id="lb-img" alt=""></div>
+</div>
+<script src="js/data/rules.js?v=d776df0a"></script>
+<script src="js/data/factions.js?v=2c0c62b4"></script>
+<script src="js/data/commanders.js?v=e2da06d1"></script>
+<script src="js/data/maps.js?v=b994d5d9"></script>
+<script src="js/app.js?v=07551e10"></script>
+</body>
+</html>

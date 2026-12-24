@@ -1,0 +1,20 @@
+# Company of Heroes field manual
+
+A fan-made reference for Company of Heroes, the board game, at https://coh.skirmishgames.app. Company of Heroes and its game material belong to their owners (the board game is published by Bad Crow Games) and are used here with permission.
+
+It has the rules by section, A to Z and search, a turn guide, faction guides, commander boards, maps and missions, and the player aid to download.
+
+## Sources
+
+- Rulebook 2.07, faction booklet 2.049 and mission booklet 2.027 (Bryk Relink editions)
+- Commander boards, unit boards, Lost Brigade sheets and aircraft cards
+
+## Run it locally
+
+    python3 -m http.server
+
+Then open http://localhost:8000. Plain HTML, CSS and JavaScript with no build step. After changing CSS or JS, run `node tools/stamp.js`, then `python3 test/smoke.py` (needs Playwright).
+
+## Contact
+
+Made by Ivan (https://boardgamegeek.com/profile/slyfoxbgg). Corrections and questions: skirmishgames.app@gmail.com
