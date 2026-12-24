@@ -97,16 +97,25 @@ const views = {};
 
 views[''] = () => {
   app.innerHTML = `
-  <div class="panel hero"><h1>Field manual</h1><p>Look up a rule, pick a map or check a commander without leaving the table.</p>
+  <section class="banner">
+    <img src="img/home/hero.webp" width="1600" height="911" alt="A US soldier points past a Sherman tank while a dive bomber attacks">
+    <div class="banner-text"><h1>Company of Heroes</h1><p>Board game field manual</p></div>
+  </section>
+  <div class="panel hero"><p>Look up a rule, pick a map or check a commander without leaving the table.</p>
     <input type="search" id="q" placeholder="Search rules, commanders, maps" aria-label="Search everything"><div id="hits"></div></div>
   <div class="grid home">
-    ${[['rules', 'Rules', `By section, A to Z, or search. ${R.glossary.length} glossary terms.`],
-      ['turn', 'Turn guide', 'Step through each round and tick off the phases.'],
-      ['factions', 'Factions', 'Guides, unit boards, Lost Brigades and aircraft.'],
-      ['commanders', 'Commanders', `${C.length} commander boards, filtered by faction and set.`],
-      ['maps', 'Maps', `${M.missions.length} missions with stockpiles and setup notes.`],
-      ['aid', 'Player aid', 'View or download the two-sided reference.']]
-      .map(([h, t, d]) => `<a class="tile" href="#/${h}"><h3>${t}</h3><p>${d}</p></a>`).join('')}
+    ${[['rules', 'Rules', `By section, A to Z, or search. ${R.glossary.length} glossary terms.`, pageImg('r', 1)],
+      ['turn', 'Turn guide', 'Step through each round and tick off the phases.', 'img/home/table.webp'],
+      ['factions', 'Factions', 'Guides, unit boards, Lost Brigades and aircraft.', F[0].boards[0].img],
+      ['commanders', 'Commanders', `${C.length} commander boards, filtered by faction and set.`, C[0].img],
+      ['maps', 'Maps', `${M.missions.length} missions with stockpiles and setup notes.`, M.missions[0].img],
+      ['aid', 'Player aid', 'View or download the two-sided reference.', 'img/pages/aid1.webp']]
+      .map(([h, t, d, img]) => `<a class="tile" href="#/${h}"><img class="thumb" src="${img}" alt="" loading="lazy"><h3>${t}</h3><p>${d}</p></a>`).join('')}
+  </div>
+  <div class="panel about-game">
+    <img src="img/home/box.webp" width="700" height="702" alt="Company of Heroes board game, 2nd edition box cover" loading="lazy">
+    <div><h2>The game</h2><p>Company of Heroes is a Second World War tactics board game from Bad Crow Games, based on the video game. Teams fight over capture points, spend manpower, munitions and fuel, and bring in units and commander abilities as the battle goes on.</p>
+      <p><a class="btn" href="https://badcrowgames.com/company-of-heroes/" target="_blank" rel="noopener">Official game page</a></p></div>
   </div>`;
   bindSearch($('#q'), $('#hits'));
 };
@@ -376,7 +385,7 @@ async function saveOffline() {
   const range = (b, n) => Array.from({ length: n }, (_, i) => pageImg(b, i + 1));
   const urls = uniq(['./', 'css/styles.css', 'js/app.js', 'js/data/rules.js', 'js/data/factions.js', 'js/data/commanders.js', 'js/data/maps.js', 'downloads/coh-player-aid.pdf', 'img/pages/aid1.webp', 'img/pages/aid2.webp',
     ...$$('script[src],link[rel=stylesheet]').map(e => e.getAttribute('src') || e.getAttribute('href')),
-    ...range('r', 36), ...range('f', 40), ...range('m', 32), ...C.map(c => c.img), ...M.missions.map(m => m.img), ...M.panels.map(p => p.img),
+    'img/home/hero.webp', 'img/home/table.webp', 'img/home/box.webp', ...range('r', 36), ...range('f', 40), ...range('m', 32), ...C.map(c => c.img), ...M.missions.map(m => m.img), ...M.panels.map(p => p.img),
     ...F.flatMap(f => [...f.boards.map(b => b.img), ...f.brigades, ...f.planes])]);
   const cache = await caches.open('coh-v1');
   let done = 0, failed = 0;
