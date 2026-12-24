@@ -123,7 +123,7 @@ views[''] = () => {
 /* rules */
 function rulesShell(mode, inner) {
   app.innerHTML = `<div class="row">
-    ${[['', 'By section'], ['az', 'A to Z'], ['search', 'Search'], ['ref', 'Quick tables']].map(([m, t]) => `<a class="btn" ${mode === m ? 'aria-current="page" style="border-color:var(--brass);background:var(--red)"' : ''} href="#/rules${m ? '/' + m : ''}">${t}</a>`).join('')}
+    ${[['', 'By section'], ['az', 'A to Z'], ['search', 'Search'], ['ref', 'Quick tables']].map(([m, t]) => `<a class="btn" ${mode === m ? 'aria-current="page" style="border-color:var(--brass);background:var(--brass);color:#1d2016"' : ''} href="#/rules${m ? '/' + m : ''}">${t}</a>`).join('')}
     </div>${inner}`;
 }
 views.rules = (mode, arg) => {

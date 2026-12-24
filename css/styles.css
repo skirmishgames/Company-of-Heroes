@@ -2,22 +2,22 @@
 @font-face{font-family:Oswald;font-weight:700;font-display:swap;src:url(../assets/fonts/oswald-latin-700-normal.woff2) format("woff2")}
 :root{
   --bg:#d8cfb4;--paper:#f3ecd8;--paper2:#e9dfc3;--ink:#22221b;--muted:#5d5a48;--line:#a99c76;
-  --olive:#2e3524;--olive2:#47523a;--red:#8c1d18;--brass:#c9a54a;--cream:#efe6cc;
+  --olive:#2e3524;--olive2:#47523a;--accent:#465320;--brass:#c9a54a;--cream:#efe6cc;
   --head:Oswald,"Arial Narrow",sans-serif;
 }
 :root[data-theme="dark"]{
   --bg:#14170f;--paper:#22261b;--paper2:#2b3022;--ink:#ece5cd;--muted:#b1ab92;--line:#565c43;
-  --olive:#0f120b;--olive2:#2e3524;--red:#e0665c;
+  --olive:#0f120b;--olive2:#2e3524;--accent:#d9b65a;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1px);background-size:4px 4px}
 h1,h2,h3{font-family:var(--head);text-transform:uppercase;letter-spacing:.02em;line-height:1.15;margin:.2em 0 .5em}
-h1{font-size:1.8rem;color:var(--red)}
+h1{font-size:1.8rem;color:var(--accent)}
 h2{font-size:1.3rem;border-bottom:3px double var(--line);padding-bottom:.25em;margin-top:1.4em}
 h3{font-size:1.05rem}
-a{color:var(--red)}
+a{color:var(--accent)}
 img{max-width:100%;height:auto}
 .top{display:flex;justify-content:space-between;align-items:center;padding:.6rem 1rem;background:var(--olive);color:var(--cream)}
 .brand{display:flex;gap:.7rem;align-items:center;color:var(--cream);text-decoration:none;font:700 1.25rem/1.1 var(--head);text-transform:uppercase}
@@ -37,8 +37,8 @@ main{max-width:1100px;margin:0 auto;padding:1rem}
 .tile h3{margin:.3rem 0}
 .tile img{display:block;width:100%;border-radius:2px}
 .tile .shot{height:190px;object-fit:contain;background:var(--paper2)}
-.home .tile h3{color:var(--red);font-size:1.3rem}
-.hero{border-left:6px solid var(--red)}
+.home .tile h3{color:var(--accent);font-size:1.3rem}
+.hero{border-left:6px solid var(--brass)}
 .banner{position:relative;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:1rem;box-shadow:0 2px 8px rgba(0,0,0,.3);background:var(--olive)}
 .banner img{display:block;width:100%;height:clamp(240px,46vw,480px);object-fit:cover;object-position:70% 25%}
 .banner-text{position:absolute;inset:auto 0 0 0;padding:2.5rem 1.1rem .8rem;background:linear-gradient(transparent,rgba(10,12,6,.92));color:#efe6cc}
@@ -66,8 +66,8 @@ input[type=search]{width:100%}
 .toc details{border-bottom:1px solid var(--line)}
 .toc summary{cursor:pointer;padding:.55rem 0;font:500 .95rem var(--head);text-transform:uppercase}
 .toc a{display:block;padding:.35rem 0 .35rem .8rem;text-decoration:none;color:var(--ink);font-size:.92rem}
-.toc a[aria-current]{border-left:3px solid var(--red);font-weight:600}
-.secnum{color:var(--red);margin-right:.4rem}
+.toc a[aria-current]{border-left:3px solid var(--accent);font-weight:600}
+.secnum{color:var(--accent);margin-right:.4rem}
 .pages{display:flex;gap:.6rem;overflow-x:auto;padding-bottom:.4rem}
 .pages button{flex:0 0 150px;padding:0;border:1px solid var(--line);background:none;cursor:pointer}
 .pages img{display:block}
@@ -82,9 +82,9 @@ dl dd{margin:0}
 .split{display:grid;gap:1rem}
 @media(min-width:760px){.split{grid-template-columns:3fr 2fr;align-items:start}}
 .step{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px solid var(--line)}
-.step input{width:24px;height:24px;margin-top:.1rem;accent-color:var(--red);flex:0 0 auto}
+.step input{width:24px;height:24px;margin-top:.1rem;accent-color:var(--accent);flex:0 0 auto}
 .step.done span{opacity:.5;text-decoration:line-through}
-.round{font:700 1.6rem var(--head);color:var(--red)}
+.round{font:700 1.6rem var(--head);color:var(--accent)}
 table.matrix{border-collapse:collapse;width:100%;font-size:.88rem}
 table.matrix th,table.matrix td{border:1px solid var(--line);padding:.35rem;text-align:center}
 table.matrix th{font-family:var(--head);font-weight:500;background:var(--paper2)}
