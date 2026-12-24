@@ -23,4 +23,4 @@ Made by Ivan (https://boardgamegeek.com/profile/slyfoxbgg). Corrections and ques
 
 ## Strategy guide
 
-Stefan Sasse's guide, used with his permission. `guide/*.html` and `img/guide/` are generated from his Word file, one page per category. The source is on [BoardGameGeek](https://boardgamegeek.com/filepage/300115/coh2-strategy-guide).
+Stefan Sasse's guide, used with his permission. `guide/*.html` and `img/guide/` are generated from his Word file, one page per category. Captioned rulebook diagrams and building boards were added for this site. The source is on [BoardGameGeek](https://boardgamegeek.com/filepage/300115/coh2-strategy-guide).

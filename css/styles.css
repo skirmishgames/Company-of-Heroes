@@ -147,3 +147,6 @@ footer.note{font-size:.8rem;color:var(--muted);text-align:center;padding:1.5rem 
 .gtable td p{margin:0}
 .to-top{position:fixed;right:.8rem;bottom:calc(.8rem + env(safe-area-inset-bottom));z-index:4;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 @media print{.cats,.jumps,.to-top{display:none}}
+.gadd{margin:.8rem 0}
+.gadd .gimg{margin:0 0 .2rem}
+.gboards .gimg{flex:1 1 150px;width:auto}

@@ -300,7 +300,7 @@ views.strategy = async (cat, sec) => {
   const c = G.find(x => x.id === cat) || G[0];
   const subs = c.sections.filter(s => s[2] === 2);
   app.innerHTML = `<div class="panel" id="top"><h1>Strategy guide</h1>
-    <p class="small">By Stefan Sasse, used with his permission. <a href="https://boardgamegeek.com/filepage/300115/coh2-strategy-guide" target="_blank" rel="noopener">Original on BoardGameGeek</a>. Written mostly in 2023, so where it differs from the current <a href="#/rules">rules</a>, the rules win.</p>
+    <p class="small">By Stefan Sasse, used with his permission. <a href="https://boardgamegeek.com/filepage/300115/coh2-strategy-guide" target="_blank" rel="noopener">Original on BoardGameGeek</a>. Written mostly in 2023, so where it differs from the current <a href="#/rules">rules</a>, the rules win. Pictures captioned with a rulebook page or as building boards were added for this site.</p>
     <nav class="cats" aria-label="Guide categories">${G.map(x => `<a class="btn" href="#/strategy/${x.id}" ${x.id === c.id ? 'aria-current="page"' : ''}>${x.name}</a>`).join('')}</nav>
     ${subs.length ? `<p class="small muted jump-label">Jump to</p><div class="jumps">${subs.map(s => `<button class="chip" data-sec="${s[0]}">${esc(s[1])}</button>`).join('')}</div>` : ''}
     </div><article class="panel guide" data-group><p class="muted">Loading...</p></article>
@@ -454,7 +454,7 @@ async function saveOffline() {
   // the guide pictures are listed inside the guide pages
   for (const c of G) {
     const html = await fetch(`guide/${c.id}.html`).then(r => r.ok ? r.text() : '').catch(() => '');
-    for (const m of html.matchAll(/src="(img\/guide\/[^"]+)"/g)) if (!urls.includes(m[1])) urls.push(m[1]);
+    for (const m of html.matchAll(/src="(img\/(?:guide|cards)\/[^"]+)"/g)) if (!urls.includes(m[1])) urls.push(m[1]);
   }
   const cache = await caches.open('coh-v1');
   let done = 0, failed = 0;
