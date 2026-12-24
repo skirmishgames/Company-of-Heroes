@@ -237,11 +237,14 @@ views.turn = () => {
       <div class="row"><span class="label">Game</span><button class="chip" data-a="solo" aria-pressed="${!st.team}">1 vs 1</button><button class="chip" data-a="team" aria-pressed="${st.team}">Team</button>
         ${['Short', 'Medium', 'Long'].map((l, i) => `<button class="chip" data-len="${i}" aria-pressed="${st.len === i}">${l}</button>`).join('')}</div>
       <p>Game ends at <strong>${trigger} VP</strong>. Some missions set their own trigger.</p></div>
+      <div class="panel anim" id="anim"></div>
+      <h2>Checklist</h2>
       ${PHASES.map(([name, steps]) => `<div class="panel"><h2 style="margin-top:0">${name}</h2>${steps.filter(s => st.full || !s[2]).map(s => {
         const id = s[1] + name;
         return `<label class="step ${st.done.includes(id) ? 'done' : ''}"><input type="checkbox" data-id="${id}" ${st.done.includes(id) ? 'checked' : ''}><span>${s[0]} <a href="${secHref(s[1])}">${s[1]}</a></span></label>`;
       }).join('')}</div>`).join('')}
       <div class="row"><button class="btn" data-a="next">Next round</button><button class="btn" data-a="reset">New game</button></div>`;
+    TurnAnim.mount($('#anim'), { full: st.full, trigger, ruleHref: secHref });
     $$('[data-id]').forEach(c => c.onchange = () => { st.done = c.checked ? [...st.done, c.dataset.id] : st.done.filter(x => x !== c.dataset.id); c.closest('.step').classList.toggle('done', c.checked); save('turn', st); });
     $$('[data-len]').forEach(b => b.onclick = () => { st.len = +b.dataset.len; draw(); });
     $$('[data-a]').forEach(b => b.onclick = () => {
@@ -406,7 +409,7 @@ async function saveOffline() {
   if (!('caches' in window)) { out.textContent = 'This browser cannot save pages.'; return; }
   btn.disabled = true;
   const range = (b, n) => Array.from({ length: n }, (_, i) => pageImg(b, i + 1));
-  const urls = uniq(['./', 'css/styles.css', 'js/app.js', 'js/data/rules.js', 'js/data/factions.js', 'js/data/commanders.js', 'js/data/maps.js', 'downloads/coh-player-aid.pdf', 'img/pages/aid1.webp', 'img/pages/aid2.webp',
+  const urls = uniq(['./', 'css/styles.css', 'js/app.js', 'js/anim.js', 'js/data/voice.js', ...Object.keys(DATA.voice).map(k => `assets/voice/${k}.mp3`), 'js/data/rules.js', 'js/data/factions.js', 'js/data/commanders.js', 'js/data/maps.js', 'downloads/coh-player-aid.pdf', 'img/pages/aid1.webp', 'img/pages/aid2.webp',
     ...$$('script[src],link[rel=stylesheet]').map(e => e.getAttribute('src') || e.getAttribute('href')),
     'img/home/hero.webp', 'img/home/table.webp', 'img/home/box.webp', ...range('r', 36), ...range('f', 40), ...range('m', 32), ...C.map(c => c.img), ...M.missions.map(m => m.img), ...M.panels.map(p => p.img),
     ...F.flatMap(f => [...f.boards.map(b => b.img), ...f.brigades, ...f.planes])]);

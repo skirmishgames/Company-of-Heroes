@@ -2,7 +2,7 @@
 
 A fan-made reference for Company of Heroes, the board game, at https://coh.skirmishgames.app. Company of Heroes and its game material belong to their owners (the board game is published by Bad Crow Games) and are used here with permission.
 
-It has the rules by section, A to Z and search, a turn guide, faction guides, commander boards, maps and missions, and the player aid to download.
+It has the rules by section, A to Z and search, an animated and narrated turn guide, faction guides, commander boards, maps and missions, and the player aid to download.
 
 ## Sources
 
@@ -14,6 +14,8 @@ It has the rules by section, A to Z and search, a turn guide, faction guides, co
     python3 -m http.server
 
 Then open http://localhost:8000. Plain HTML, CSS and JavaScript with no build step. After changing CSS or JS, run `node tools/stamp.js`, then `python3 test/smoke.py` (needs Playwright).
+
+The narration in `assets/voice/` uses the Kokoro voice am_michael. After changing the step text in `js/anim.js`, record it again with `python3 tools/narrate.py <model folder>`.
 
 ## Contact
 
