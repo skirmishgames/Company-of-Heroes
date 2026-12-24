@@ -227,6 +227,7 @@ const PHASES = [
     ['Remove retreat and pin dice, then reinforce and repair.', '7.6']]],
 ];
 views.turn = () => {
+  let walk = false;
   const st = Object.assign({ round: 1, full: true, done: [], len: 1, team: false }, load('turn', {}));
   const draw = () => {
     save('turn', st);
@@ -237,14 +238,23 @@ views.turn = () => {
       <div class="row"><span class="label">Game</span><button class="chip" data-a="solo" aria-pressed="${!st.team}">1 vs 1</button><button class="chip" data-a="team" aria-pressed="${st.team}">Team</button>
         ${['Short', 'Medium', 'Long'].map((l, i) => `<button class="chip" data-len="${i}" aria-pressed="${st.len === i}">${l}</button>`).join('')}</div>
       <p>Game ends at <strong>${trigger} VP</strong>. Some missions set their own trigger.</p></div>
-      <div class="panel anim" id="anim"></div>
+      <div class="walk"><button class="btn" id="walk" aria-expanded="${walk}" aria-controls="anim">${walk ? 'Hide walkthrough' : '▶ Watch the walkthrough'}</button></div>
+      <div class="panel anim" id="anim" ${walk ? '' : 'hidden'}></div>
       <h2>Checklist</h2>
       ${PHASES.map(([name, steps]) => `<div class="panel"><h2 style="margin-top:0">${name}</h2>${steps.filter(s => st.full || !s[2]).map(s => {
         const id = s[1] + name;
         return `<label class="step ${st.done.includes(id) ? 'done' : ''}"><input type="checkbox" data-id="${id}" ${st.done.includes(id) ? 'checked' : ''}><span>${s[0]} <a href="${secHref(s[1])}">${s[1]}</a></span></label>`;
       }).join('')}</div>`).join('')}
       <div class="row"><button class="btn" data-a="next">Next round</button><button class="btn" data-a="reset">New game</button></div>`;
-    TurnAnim.mount($('#anim'), { full: st.full, trigger, ruleHref: secHref });
+    const play = () => TurnAnim.mount($('#anim'), { full: st.full, trigger, ruleHref: secHref });
+    if (walk) play();
+    $('#walk').onclick = e => {
+      walk = !walk;
+      e.target.textContent = walk ? 'Hide walkthrough' : '▶ Watch the walkthrough';
+      e.target.setAttribute('aria-expanded', walk);
+      $('#anim').hidden = !walk;
+      if (walk) { TurnAnim.start(); play(); } else { TurnAnim.stop(); $('#anim').innerHTML = ''; }
+    };
     $$('[data-id]').forEach(c => c.onchange = () => { st.done = c.checked ? [...st.done, c.dataset.id] : st.done.filter(x => x !== c.dataset.id); c.closest('.step').classList.toggle('done', c.checked); save('turn', st); });
     $$('[data-len]').forEach(b => b.onclick = () => { st.len = +b.dataset.len; draw(); });
     $$('[data-a]').forEach(b => b.onclick = () => {

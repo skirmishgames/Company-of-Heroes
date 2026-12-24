@@ -124,3 +124,6 @@ footer.note{font-size:.8rem;color:var(--muted);text-align:center;padding:1.5rem 
 .anim-caption{min-height:11rem}
 .anim-caption h3{margin:.2rem 0;color:var(--accent)}
 .anim-caption p{margin:.3rem 0}
+.walk{display:flex;justify-content:center;margin:0 0 1rem}
+.walk .btn{font-size:1.05rem;padding:.7rem 1.4rem}
+.anim[hidden]{display:none}

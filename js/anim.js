@@ -275,5 +275,9 @@ function mount(box, { full, trigger, ruleHref }) {
   show();
 }
 
-window.TurnAnim = { mount, scenes: SCENES };
+/* opening the walkthrough starts it from the top, with sound */
+const start = () => { index = 0; playing = true; sound = true; };
+const stop = () => voice.pause();
+
+window.TurnAnim = { mount, start, stop, scenes: SCENES };
 })();
