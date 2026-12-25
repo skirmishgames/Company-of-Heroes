@@ -16,7 +16,7 @@ with sync_playwright() as p:
     page.on('response', lambda r: r.status >= 400 and problems.append(f'{r.status} {r.url}'))
     page.goto(base)
     data = page.evaluate('({s: DATA.rules.sections.map(x => x.n), c: DATA.commanders.map(x => x.id), m: DATA.maps.missions.map(x => x.id)})')
-    routes = ['', 'rules', 'rules/az', 'rules/search', 'rules/ref', 'turn', 'factions', 'commanders', 'maps', 'maps/panels', 'aid', 'about']
+    routes = ['', 'rules', 'rules/az', 'rules/search', 'rules/ref', 'turn', 'factions', 'commanders', 'maps', 'maps/panels', 'aid', 'resources', 'about']
     guide = page.evaluate('DATA.guide')
     routes += ['strategy'] + [f'strategy/{g["id"]}' for g in guide]
     routes += [f'rules/s/{n}' for n in data['s']] + [f'factions/{f}' for f in ['us', 'wm', 'uk', 'su', 'okw']]

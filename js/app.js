@@ -111,7 +111,8 @@ views[''] = () => {
       ['commanders', 'Commanders', `${C.length} commander boards, filtered by faction and set.`, C[0].img],
       ['maps', 'Maps', `${M.missions.length} missions with stockpiles and setup notes.`, M.missions[0].img],
       ['strategy', 'Strategy', "Stefan Sasse's guide to play, factions, commanders and maps.", 'img/home/table.webp'],
-      ['aid', 'Player aid', 'View or download the two-sided reference.', 'img/pages/aid1.webp']]
+      ['aid', 'Player aid', 'View or download the two-sided reference.', 'img/pages/aid1.webp'],
+      ['resources', 'Resources', 'A learn to play video and a turn timer.', 'img/home/box.webp']]
       .map(([h, t, d, img]) => `<a class="tile" href="#/${h}"><img class="thumb" src="${img}" alt="" loading="lazy"><h3>${t}</h3><p>${d}</p></a>`).join('')}
   </div>
   <div class="panel about-game">
@@ -436,6 +437,12 @@ views.aid = () => {
   app.innerHTML = `<div class="panel"><h1>Player aid</h1>
     <div class="row"><a class="btn" href="downloads/coh-player-aid.pdf" download="Company of Heroes player aid.pdf">Download PDF</a></div>
     <div data-group>${zoom('img/pages/aid1.webp', 'Player aid side one')}${zoom('img/pages/aid2.webp', 'Player aid side two')}</div></div>`;
+};
+views.resources = () => {
+  const link = (url, title, text, label) => `<div class="panel"><h2 style="margin-top:0">${title}</h2><p>${text}</p><a class="btn" href="${url}" target="_blank" rel="noopener">${label}</a></div>`;
+  app.innerHTML = `<div class="panel"><h1>Resources</h1><p>Videos and tools made by other people. They open in a new tab and need a connection.</p></div>`
+    + link('https://www.youtube.com/watch?v=9AQ3uwcx6cM', 'Learn to Play Company of Heroes', 'Video on YouTube.', 'Watch the video')
+    + link('https://timer.rhinozstudio.com', 'CoH Tactical Timer', 'A web chess-style clock that times the Maneuver and Supply phases.', 'Open the timer');
 };
 views.about = () => {
   app.innerHTML = `<div class="panel"><h1>About</h1>

@@ -2,7 +2,7 @@
 
 A fan-made reference for Company of Heroes, the board game, at https://coh.skirmishgames.app. Company of Heroes and its game material belong to their owners (the board game is published by Bad Crow Games) and are used here with permission.
 
-It has the rules by section, A to Z and search, an animated and narrated turn guide, faction guides, commander boards, maps and missions, and the player aid to download.
+It has the rules by section, A to Z and search, an animated and narrated turn guide, faction guides, commander boards, maps and missions, the player aid to download, and a resources page with outside links.
 
 ## Sources
 
