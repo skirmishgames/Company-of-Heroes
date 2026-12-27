@@ -112,7 +112,7 @@ views[''] = () => {
       ['maps', 'Maps', `${M.missions.length} missions with stockpiles and setup notes.`, M.missions[0].img],
       ['strategy', 'Strategy', "Stefan Sasse's guide to play, factions, commanders and maps.", 'img/home/table.webp'],
       ['aid', 'Player aid', 'View or download the two-sided reference.', 'img/pages/aid1.webp'],
-      ['resources', 'Resources', 'A learn to play video and a turn timer.', 'img/home/box.webp']]
+      ['resources', 'Resources', 'Videos, 3D prints, painting, player finder and a timer.', 'img/home/box.webp']]
       .map(([h, t, d, img]) => `<a class="tile" href="#/${h}"><img class="thumb" src="${img}" alt="" loading="lazy"><h3>${t}</h3><p>${d}</p></a>`).join('')}
   </div>
   <div class="panel about-game">
@@ -438,11 +438,61 @@ views.aid = () => {
     <div class="row"><a class="btn" href="downloads/coh-player-aid.pdf" download="Company of Heroes player aid.pdf">Download PDF</a></div>
     <div data-group>${zoom('img/pages/aid1.webp', 'Player aid side one')}${zoom('img/pages/aid2.webp', 'Player aid side two')}</div></div>`;
 };
+const YT = 'https://www.youtube.com/', TV = 'https://www.thingiverse.com/thing:';
+const RES = [
+  ['Learn to play', [
+    [YT + 'watch?v=9AQ3uwcx6cM', 'Learn to Play Company of Heroes'],
+    [YT + 'watch?v=y1hwrMBgtjY', 'How to play, part 1', 'EZBoardGames, second edition.'],
+    [YT + 'watch?v=ZOg7AZFtywE', 'How to play, part 2', 'EZBoardGames, second edition.'],
+    [YT + 'watch?v=TQ8FHp1jh4g', 'How to play solo', 'EZBoardGames, second edition.']]],
+  ['Faction overviews', [
+    [YT + 'live/ERUisT9B0J8', 'OKW'], [YT + 'live/1-_3AfPPaeI', 'Wehrmacht'], [YT + 'live/PAJF5Wph92Y', 'US'],
+    [YT + 'live/B2Uo5GJse4g', 'Soviets'], [YT + 'live/U7FbU5KgBeY', 'British']],
+    'Five-minute faction videos (some run longer) from Bad Crow BryK.'],
+  ['Solo and co-op', [
+    [YT + 'live/XDMzUDkBtsg', 'Co-op and solo playthrough with Lost Brigades', 'Bad Crow BryK.']]],
+  ['Unboxing', [
+    [YT + 'playlist?list=PLv1wlaPG5bt97hNEjHZR4F9H9JbckKAmx', 'Second edition unboxing videos', 'Playlist.']]],
+  ['3D prints', [
+    [TV + '6133581', 'Forward emplacement', 'tafa. The original emplacement model with a tent added. Prints without supports.'],
+    [TV + '5782566', 'Light cover marker', 'tafa.'],
+    [TV + '4946879', 'Two-hex bridge', 'tafa. 156.5 x 72 mm, with intact and destroyed road decks. Fits an infantry tray, not a vehicle tray.'],
+    [TV + '4946001', 'Impassable terrain marker', 'tafa. Includes long straight and three-hex versions.'],
+    [TV + '4829268', 'OKW forward base', 'Julians3dEmporium. Emplacement for the OKW forward base, printed in resin.'],
+    [TV + '4947583', 'Collapsed building', 'dejawho. Sized like the game buildings, to replace the Terrain Pack 2 ruins.'],
+    [TV + '5237371', 'Destroyed house', 'Hippophilius. Several ruined versions. The designer does not own the game, so sizes may differ.'],
+    [TV + '4900838', 'Movement trays', 'Northernmenace. Designed for resin printing, and should print on filament too.'],
+    [TV + '4901717', 'Vehicle base', 'BeePerNet. The dice sit in a recess, so they stay put when the base moves.'],
+    [TV + '4831130', 'Component tray dividers', 'DJForget. Some are curved to make cubes easier to lift out. The lid still fits.'],
+    [TV + '4833144', 'Box insert, base game and Terrain Pack 1', 'MikeMennillo. Organizer for the four-player base game and Terrain Pack 1.'],
+    [TV + '2746947', 'Tree', 'donald_stouffer. 50 x 50 mm base, prints in one piece. Snip off the strings after printing.'],
+    [TV + '637554', 'Sandbag collection', 'onebitpixel. Marked as a work in progress.'],
+    [TV + '3658830', 'Sandbag defences', 'gametree3d. Spare designs to tinker with.'],
+    [TV + '4674258', 'Sandbag position', 'Volt3000. For mortars or medium machine guns. No supports.'],
+    [TV + '2417678', '1/72 sandbag fortification', 'PabloNada. A resized model.'],
+    [TV + '566764', 'Bocage hedgerow vines', 'onebitpixel. Modular hedgerow made for Flames of War, work in progress.'],
+    [TV + '3553160', '1:100 tanks and vehicles', 'm_bergman. The full download is broken, so get the files one at a time.']],
+    'From <a href="https://www.thingiverse.com/tafa/collections/29863289/things" target="_blank" rel="noopener">tafa\'s collection on Thingiverse</a>. Each model has its own licence.'],
+  ['Painting tutorials', [
+    [YT + 'watch?v=MGYmJqZJJ3k', 'Terrain Packs 1 and 2', 'Gaminggeek.'],
+    [YT + 'watch?v=p6KwjhkSvLk', 'US armour', 'PaintingwithMartin.']]],
+  ['Picture collection', [
+    ['https://drive.google.com/file/d/1XzszrkZ2zrdXVlP34UJd4VuTR-TMXIlk', 'High resolution', 'Over 400 MB.'],
+    ['https://drive.google.com/file/d/1iBZQhgg8ZPYeb39xdOVl-sV4WnmLxscO', 'Low resolution', 'About 50 MB.']],
+    'Pictures gathered from Discord by LoneSoldier84, on Google Drive.'],
+  ['Player finder', [
+    ['https://docs.google.com/forms/d/e/1FAIpQLSeVOZ_jmGkBFyoLZNwimcZoyIpCkSk_GtDzNfdb0kqsgjpeiA/viewform', 'Add yourself', 'Sign-up form.'],
+    ['https://www.google.com/maps/d/viewer?mid=1alo3MJlLDLAEVZdkVU-tqvbZCD_XiiA&ll=51.532977231811365%2C15.346432565491682&z=5', 'Open the map', 'Look for players near you.']],
+    'Find people near you for an in-person game. The map is public and run by the community, not by this site. A postal code is enough for your pin, so leave out your street address. To be removed, message ThatDutchGuy on Discord.'],
+  ['Turn timer', [
+    ['https://timer.rhinozstudio.com', 'CoH Tactical Timer', 'A web chess-style clock that times the Maneuver and Supply phases.']]],
+];
 views.resources = () => {
-  const link = (url, title, text, label) => `<div class="panel"><h2 style="margin-top:0">${title}</h2><p>${text}</p><a class="btn" href="${url}" target="_blank" rel="noopener">${label}</a></div>`;
-  app.innerHTML = `<div class="panel"><h1>Resources</h1><p>Videos and tools made by other people. They open in a new tab and need a connection.</p></div>`
-    + link('https://www.youtube.com/watch?v=9AQ3uwcx6cM', 'Learn to Play Company of Heroes', 'Video on YouTube.', 'Watch the video')
-    + link('https://timer.rhinozstudio.com', 'CoH Tactical Timer', 'A web chess-style clock that times the Maneuver and Supply phases.', 'Open the timer');
+  app.innerHTML = `<div class="panel"><h1>Resources</h1><p>Videos, files and tools made by other people. They open in a new tab and need a connection.</p>
+    <div class="jumps all">${RES.map(([t], i) => `<button class="chip" data-i="${i}">${t}</button>`).join('')}</div></div>`
+    + RES.map(([t, items, note], i) => `<div class="panel" id="res${i}"><h2 style="margin-top:0">${t}</h2>${note ? `<p>${note}</p>` : ''}<ul class="links">${items.map(([url, name, text]) =>
+      `<li><a href="${url}" target="_blank" rel="noopener">${name}</a>${text ? `<span class="muted small">${text}</span>` : ''}</li>`).join('')}</ul></div>`).join('');
+  $$('[data-i]').forEach(b => b.onclick = () => $('#res' + b.dataset.i).scrollIntoView({ behavior: 'smooth' }));
 };
 views.about = () => {
   app.innerHTML = `<div class="panel"><h1>About</h1>

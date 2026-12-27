@@ -161,3 +161,11 @@ footer.note{font-size:.8rem;color:var(--muted);text-align:center;padding:1.5rem 
 .phase-head::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,23,15,.92),rgba(20,23,15,.15) 75%)}
 .phase-head .ico{position:relative;z-index:1;width:40px;height:40px;--olive2:#1d2016}
 .phase-head h2{position:relative;z-index:1;margin:0;color:var(--cream)}
+/* resources */
+.links{list-style:none;margin:0;padding:0}
+.links li{padding:.55rem 0;border-bottom:1px solid var(--line)}
+.links li:last-child{border-bottom:0}
+.links a{display:block;font-weight:600}
+.links span{display:block}
+[id^="res"]{scroll-margin-top:60px}
+.panel .jumps.all{max-height:none}
