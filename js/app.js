@@ -499,6 +499,8 @@ views.about = () => {
     <p>A fan-made field manual for the Company of Heroes board game by <a href="https://badcrowgames.com/company-of-heroes/" rel="noopener">Bad Crow Games</a>. Game material is used with permission. The strategy guide is by Stefan Sasse, used with his permission. Company of Heroes is a trademark of SEGA and Relic Entertainment.</p>
     <p>Rules text comes from rulebook 2.07, faction booklet 2.049 and mission booklet 2.027. Where this site and the printed rules differ, the printed rules win. Text pulled from the booklets drops inline icons, so check the page image when a sentence looks short of a symbol.</p>
     <p>Made by <a href="https://boardgamegeek.com/profile/slyfoxbgg" rel="noopener">Ivan</a>. Spotted a mistake? Email <a href="mailto:skirmishgames.app@gmail.com">skirmishgames.app@gmail.com</a>.</p>
+    <h2>Support the site</h2><p>This site is free, with no ads and no account. If it helps your games, you can buy me a coffee.</p>
+    <p><a class="btn" href="https://buymeacoffee.com/skirmishgames" target="_blank" rel="noopener">Buy me a coffee</a></p>
     <p class="small"><a href="https://skirmishgames.app">More skirmish game tools</a></p>
     <h2>Use it offline</h2><p>Saves every page and image on this device, about 90 MB.</p>
     <button class="btn" id="offline">Save for offline</button> <span id="progress" role="status" class="small"></span></div>`;
