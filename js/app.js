@@ -54,6 +54,7 @@ const pageStrip = (book, pages) => `<div class="pages" data-group>${pages.map(p 
 
 /* ---------- search ---------- */
 const INDEX = [
+  { type: 'Lesson', title: 'Learn to play', text: 'Hands-on tutorial for new players: how to play, first game, basic training, beginner.', href: '#/learn' },
   ...R.sections.map(s => ({ type: 'Rule', title: `${s.n} ${s.t}`, text: s.body.map(b => b[1]).join(' '), href: secHref(s.n) })),
   ...R.glossary.map(g => ({ type: 'Glossary', title: g.t, text: g.d, href: `#/rules/az/${encodeURIComponent(g.t)}` })),
   ...C.map(c => ({ type: 'Commander', title: `${c.name} (${FAC[c.f]})`, text: `${c.tiers.join(', ')}. ${c.faq}`, href: `#/commanders/${c.id}` })),
@@ -105,7 +106,8 @@ views[''] = () => {
   <div class="panel hero"><p>Look up a rule, pick a map or check a commander without leaving the table.</p>
     <input type="search" id="q" placeholder="Search rules, commanders, maps" aria-label="Search everything"><div id="hits"></div></div>
   <div class="grid home">
-    ${[['rules', 'Rules', `By section, A to Z, or search. ${R.glossary.length} glossary terms.`, pageImg('r', 1)],
+    ${[['learn', 'Learn to play', 'New here? Twelve hands-on lessons on the real board.', 'img/learn/board.webp'],
+      ['rules', 'Rules', `By section, A to Z, or search. ${R.glossary.length} glossary terms.`, pageImg('r', 1)],
       ['turn', 'Turn guide', 'Step through each round and tick off the phases.', 'img/home/table.webp'],
       ['factions', 'Factions', 'Guides, unit boards, Lost Brigades and aircraft.', F[0].boards[0].img],
       ['commanders', 'Commanders', `${C.length} commander boards, filtered by faction and set.`, C[0].img],
@@ -208,6 +210,9 @@ function rulesRef() {
     <h2>Ice checks (damage dice per symbol)</h2>${table(ice)}<p class="small muted">See <a href="${secHref('10.4')}">10.4 ice rules</a>.</p>
     <h2>Icons</h2><div data-group class="boards">${zoom(pageImg('r', 36), 'Icon reference from the back of the rulebook')}</div></div>`);
 }
+
+/* learn to play */
+views.learn = id => Learn.view(app, id, { load, save, secHref });
 
 /* turn guide */
 const PHASES = [
@@ -511,7 +516,7 @@ async function saveOffline() {
   if (!('caches' in window)) { out.textContent = 'This browser cannot save pages.'; return; }
   btn.disabled = true;
   const range = (b, n) => Array.from({ length: n }, (_, i) => pageImg(b, i + 1));
-  const urls = uniq(['./', 'css/styles.css', 'js/app.js', 'js/anim.js', 'js/icons.js', ...Object.values(PHASE_ART).map(a => a[0]), 'js/data/voice.js', ...Object.keys(DATA.voice).map(k => `assets/voice/${k}.mp3`), 'js/data/rules.js', 'js/data/factions.js', 'js/data/commanders.js', 'js/data/maps.js', 'js/data/guide.js', ...G.map(c => `guide/${c.id}.html`), 'downloads/coh-player-aid.pdf', 'img/pages/aid1.webp', 'img/pages/aid2.webp',
+  const urls = uniq(['./', 'css/styles.css', 'js/app.js', 'js/anim.js', 'js/icons.js', 'js/learn.js', ...Learn.art, ...Object.values(PHASE_ART).map(a => a[0]), 'js/data/voice.js', ...Object.keys(DATA.voice).map(k => `assets/voice/${k}.mp3`), 'js/data/rules.js', 'js/data/factions.js', 'js/data/commanders.js', 'js/data/maps.js', 'js/data/guide.js', ...G.map(c => `guide/${c.id}.html`), 'downloads/coh-player-aid.pdf', 'img/pages/aid1.webp', 'img/pages/aid2.webp',
     ...$$('script[src],link[rel=stylesheet]').map(e => e.getAttribute('src') || e.getAttribute('href')),
     'img/home/hero.webp', 'img/home/table.webp', 'img/home/box.webp', ...range('r', 36), ...range('f', 40), ...range('m', 32), ...C.map(c => c.img), ...M.missions.map(m => m.img), ...M.panels.map(p => p.img),
     ...F.flatMap(f => [...f.boards.map(b => b.img), ...f.brigades, ...f.planes])]);
