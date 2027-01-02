@@ -522,15 +522,21 @@ function drive(x) {
 }
 
 /* ---------- pages ---------- */
+/* board state at the start of each step played this visit, so players can step back and forth */
+const played = {};
+let openAtEnd = false;
+const copy = o => JSON.parse(JSON.stringify(o));
 function view(app, arg, { load, save, secHref }) {
   const done = new Set(load('learn', []));
   const i = LESSONS.findIndex(l => l.id === arg);
   if (arg === 'graduate') return graduate(app, done);
   if (i < 0) return list(app, done);
-  const L = LESSONS[i], S = L.state();
-  let at = 0;
+  const L = LESSONS[i], mem = played[L.id] = played[L.id] || { states: [], solved: 0 };
+  let S = L.state(), at = 0, run = 0, moved = false;
+  if (openAtEnd && mem.states.length === L.steps.length) { at = L.steps.length - 1; S = copy(mem.states[at]); }
+  openAtEnd = false;
   app.innerHTML = `<div class="learn"><div class="l-top"><a href="#/learn">All lessons</a><span class="small muted">Lesson ${i + 1} of ${LESSONS.length}</span></div>
-    <div class="l-grid"><section class="panel l-brief"><h1>${L.title}</h1><div class="l-dots" id="l-dots" role="img"></div><div id="l-text"></div><p id="l-msg" role="status"></p><div id="l-next"></div></section>
+    <div class="l-grid"><section class="panel l-brief"><h1>${L.title}</h1><div class="l-dots" id="l-dots" role="img"></div><div id="l-text"></div><p id="l-msg" role="status"></p><div class="row l-nav"><button class="btn alt" id="l-back">Back</button><span id="l-next"></span></div></section>
     <div class="l-play"><div id="l-stage"></div><div id="l-extra" class="panel"></div></div></div>
     <p class="small muted">First Game Rules. Full text: <a href="${secHref(L.rule)}">rule ${L.rule}</a>.</p></div>`;
   const q = s => app.querySelector(s), stage = q('#l-stage'), extra = q('#l-extra'), msg = q('#l-msg'), next = q('#l-next');
@@ -538,10 +544,13 @@ function view(app, arg, { load, save, secHref }) {
   const show = (t, cls) => { msg.className = cls; msg.innerHTML = t || ''; if (cls === 'no') toTop(msg); };
   const finish = () => {
     done.add(L.id); save('learn', [...done]);
+    leave();
+  };
+  const leave = () => {
     location.hash = LESSONS[i + 1] ? `#/learn/${LESSONS[i + 1].id}` : '#/learn/graduate';
   };
-  const x = {
-    S, root: app, one: q, all: s => [...app.querySelectorAll(s)],
+  const base = {
+    root: app, one: q, all: s => [...app.querySelectorAll(s)],
     stage(html) { stage.innerHTML = html; },
     extra(html) { extra.innerHTML = html; extra.hidden = !html; },
     map(opts, onHex) {
@@ -559,22 +568,46 @@ function view(app, arg, { load, save, secHref }) {
     },
     say: t => show(t, 'say'),
     no: t => show(t, 'no'),
-    done(t) { if (!stage.isConnected) return; show(t, 'yes'); x.next(); },
+    done(t) { show(t, 'yes'); base.next(); },
     next() {
       const last = at === L.steps.length - 1;
+      mem.solved = Math.max(mem.solved, at + 1);
       next.innerHTML = `<button class="btn">${last ? (LESSONS[i + 1] ? 'Next lesson' : 'Finish training') : 'Continue'}</button>`;
-      next.firstChild.onclick = () => { if (last) finish(); else { at++; step(); } };
+      next.firstChild.onclick = () => { if (last) finish(); else go(at + 1, S); };
       if (!msg.innerHTML) msg.className = 'skip';
       if (msg.className === 'yes') toTop(next);
     },
   };
+  const go = (n, state) => { at = n; S = copy(state); moved = true; step(); };
+  /* each step gets its own handle, which goes dead when the player leaves mid-roll */
+  const handle = () => {
+    const mine = ++run, live = () => mine === run && stage.isConnected, x = { S };
+    for (const [k, v] of Object.entries(base)) x[k] = typeof v === 'function' ? (...args) => (live() ? v(...args) : undefined) : v;
+    x.one = s => (live() && q(s)) || document.createElement('i');
+    x.all = s => (live() ? base.all(s) : []);
+    return x;
+  };
+  q('#l-back').onclick = () => {
+    if (at) go(at - 1, mem.states[at - 1]);
+    else { openAtEnd = true; location.hash = `#/learn/${LESSONS[i - 1].id}`; }
+  };
   const step = () => {
-    show('', ''); next.innerHTML = ''; x.extra('');
+    const x = handle();
+    mem.states[at] = copy(S);
+    show('', ''); x.extra('');
+    const last = at === L.steps.length - 1;
+    next.innerHTML = '';
+    if (mem.solved > at && (last || mem.states[at + 1])) {
+      next.innerHTML = '<button class="btn alt">Forward</button>';
+      next.firstChild.onclick = () => { if (last) leave(); else go(at + 1, mem.states[at + 1]); };
+    }
+    q('#l-back').hidden = !at && !i;
+    q('#l-back').textContent = at ? 'Back' : 'Previous lesson';
     const s = L.steps[at];
     q('#l-text').innerHTML = `<p>${s.say}</p>`;
     q('#l-dots').innerHTML = L.steps.map((_, n) => `<i class="${n < at ? 'ok' : n === at ? 'on' : ''}"></i>`).join('');
     q('#l-dots').setAttribute('aria-label', `Step ${at + 1} of ${L.steps.length}`);
-    if (at) q('.l-brief').scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+    if (moved) q('.l-brief').scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
     s.run(x);
   };
   step();

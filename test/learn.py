@@ -34,6 +34,18 @@ with sync_playwright() as p:
     page.goto(base + '#/learn'); snap(); page.locator('.l-hero .btn').click()
     # 1 goal
     nxt(); hex('3,8'); no(); hex('1,4', '5,5'); nxt(); hex('4,3'); no(); hex('4,7'); nxt(); pick('Chase'); no(); pick('Take star'); nxt()
+    # back and forward, within a lesson and across lessons
+    def title(): return page.locator('.l-brief h1').inner_text().lower()
+    def back(): page.locator('#l-back').click(); page.wait_for_timeout(100)
+    def fwd():
+        if page.locator('#l-next button').inner_text().lower() not in ('forward', 'continue'): problems.append(f'no Forward button at {page.url}')
+        page.locator('#l-next button').click(); page.wait_for_timeout(100)
+    back()
+    if title() != 'how you win' or page.locator('.l-dots i.on').count() != 1 or page.locator('.l-dots i.ok').count() != 3: problems.append('Back did not open the last step of the lesson before')
+    for _ in range(3): back()
+    if page.locator('#l-back').is_visible(): problems.append('Back shows on the very first step')
+    for _ in range(4): fwd()
+    if title() != 'read a unit board': problems.append('Forward did not return to the next lesson')
     # 2 board
     for i, s in enumerate(['health', 'range', 'cost', 'nofire']):
         if not i: click('[data-s="jeep"]'); no()
@@ -50,7 +62,10 @@ with sync_playwright() as p:
         click(f'[data-die="{d}"]'); click(f'[data-at="{t}"]'); click('#l-fire'); page.wait_for_function("document.querySelector('#l-out').textContent")
     nxt(); pick('Buy an'); nxt()
     # 7 fight
-    hex('5,5'); no(); hex('4,7', '5,5', '5,8'); snap(); hex('5,5'); nxt(); pick('2 XP'); nxt(); click('#l-do'); nxt(); click('#l-do'); nxt(); nxt()
+    hex('5,5'); no(); hex('4,7', '5,5', '5,8'); snap(); hex('5,5'); nxt(); pick('2 XP'); nxt(); click('#l-do'); nxt(); click('#l-do'); nxt()
+    back(); back()
+    if page.locator('[data-unit="g"] .hp').inner_html() != '2': problems.append('Back did not restore the Grenadiers')
+    click('#l-do'); nxt(); click('#l-do'); nxt(); nxt()
     # 8 pin
     hex('1,5'); no(); hex('2,5'); nxt(); nxt(); pick('Roll defence'); nxt(); pick('Another machine'); nxt()
     # 9 income

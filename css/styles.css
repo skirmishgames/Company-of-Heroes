@@ -267,3 +267,5 @@ footer.note{font-size:.8rem;color:var(--muted);text-align:center;padding:1.5rem 
 #l-roll{margin-left:.6rem}
 @media(min-width:900px){.l-range .row:has(.l-unit){max-width:520px}}
 .l-range .l-unit small{font-size:.66rem}.l-range .row:has(.l-unit){align-items:stretch}
+.l-nav{align-items:center}
+.l-nav [hidden]{display:none}
